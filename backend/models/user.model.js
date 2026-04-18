@@ -16,6 +16,11 @@ const userSchema = new mongoose.Schema(
     role: { type: String,
            enum: ["admin", "user"],
             default: "user" },
+
+    // ── Password Reset via OTP ────────────────────────────
+    resetPasswordOtp: { type: String,   default: null },
+    otpExpiry:        { type: Date,     default: null },
+    otpAttempts:      { type: Number,   default: 0    },
   },
       { timestamps: true }
 );

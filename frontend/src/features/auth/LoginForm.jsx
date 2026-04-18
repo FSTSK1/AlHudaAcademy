@@ -1,5 +1,8 @@
+import { useNavigate } from "react-router-dom";
 import { FaEnvelope, FaLock, FaEye, FaEyeSlash, FaArrowRight } from "react-icons/fa";
 import useAuth from "./useAuth";
+import { useEffect } from "react";
+import { useUser } from "../../context/UserContext";
 
 // ── Moved OUTSIDE LoginForm to prevent remount on every render ──
 const InputField = ({ type, name, placeholder, icon, value, onChange, onFocus, onBlur, focusedField, error }) => {
@@ -36,11 +39,29 @@ const InputField = ({ type, name, placeholder, icon, value, onChange, onFocus, o
 };
 
 const LoginForm = ({ onError }) => {
+  const navigate = useNavigate();
+  const { user } = useUser();
   const {
     formData, loading, showPassword, focusedField, error,
     handleChange, handleSubmit, setShowPassword, setFocusedField,
   } = useAuth({ isLogin: true, onError });
 
+ useEffect(() => {
+  if (user) {
+    const pendingEnroll = localStorage.getItem("pendingEnroll");
+
+    if (pendingEnroll) {
+      navigate(`/course/${pendingEnroll}`);
+      localStorage.removeItem("pendingEnroll");
+    } else {
+      if (user.role === "admin") {
+        navigate("/admin/dashboard"); // 🔥 admin
+      } else {
+        navigate("/dashboard"); // 👤 user
+      }
+    }
+  }
+}, [user]);
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
 
@@ -93,7 +114,11 @@ const LoginForm = ({ onError }) => {
 
       {/* Forgot Password */}
       <div className="text-right">
-        <button type="button" className="text-sm text-emerald-600 hover:text-emerald-700 font-medium">
+        <button
+          type="button"
+          onClick={() => navigate("/forgot-password")}
+          className="text-sm text-emerald-600 hover:text-emerald-700 font-medium hover:underline"
+        >
           Forgot Password?
         </button>
       </div>

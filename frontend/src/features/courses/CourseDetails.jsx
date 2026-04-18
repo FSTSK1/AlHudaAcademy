@@ -26,15 +26,33 @@ const CourseDetails = () => {
       .finally(() => setLoading(false));
   }, [id]);
 
+
+  // 🔥 Auto trigger enroll after login
+useEffect(() => {
+  const pendingEnroll = localStorage.getItem("pendingEnroll");
+
+  if (user && pendingEnroll === id && !course?.isEnrolled) {
+    handleEnroll(); // 🔥 Razorpay open
+    localStorage.removeItem("pendingEnroll");
+  }
+}, [user, id, course]);
+
   // Handle enroll button click
   const handleEnroll = useCallback(async () => {
     if (btnLoading || userLoading) return;
 
     // Redirect to login if not authenticated
-    if (!user) {
-      navigate("/auth", { state: { from: `/course/${id}` } });
-      return;
-    }
+
+    // if (!user) {
+    //   navigate("/auth", { state: { from: `/course/${id}` } });
+    //   return;
+    // }
+if (!user) {
+  console.log("Saving pendingEnroll:", id); // debug
+  localStorage.setItem("pendingEnroll", id); // 🔥 MUST
+  navigate("/auth");
+  return;
+}
 
     // Already enrolled — go to course content
     if (course?.isEnrolled) {

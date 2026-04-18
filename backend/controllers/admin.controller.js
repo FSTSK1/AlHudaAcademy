@@ -18,12 +18,16 @@ export const createCourse = async (req, res) => {
       return res.status(400).json({ message: "All fields are required" });
 
     // Normalize to forward slashes so the path works as a URL segment on all OS
-    const imagePath = req.file.path.replace(/\\/g, "/");
+    const imagePath = `uploads/${req.file.filename}`;
 
     const course = await Course.create({
-      title, description, category, createdBy,
+      title,
+      description,
+      category,
+      createdBy,
       image: imagePath,
-      duration, price,
+      duration,
+      price,
     });
 
     res.status(201).json({ success: true, message: "Course created successfully", course });
@@ -51,7 +55,7 @@ export const updateCourse = async (req, res) => {
 
     if (req.file) {
       if (course.image && fs.existsSync(course.image)) await unlinkAsync(course.image).catch(() => {});
-      course.image = req.file.path.replace(/\\/g, "/");
+      course.image = `uploads/${req.file.filename}`;
     }
 
     await course.save();

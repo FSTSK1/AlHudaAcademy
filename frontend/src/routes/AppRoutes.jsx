@@ -9,6 +9,9 @@ import Home           from "../pages/Home";
 import About          from "../pages/About";
 import Contact        from "../pages/Contact";
 import AuthPage       from "../features/auth/AuthPage";
+import ForgotPassword from "../features/auth/ForgotPassword";
+import VerifyOtp      from "../features/auth/VerifyOtp";
+import ResetPassword  from "../features/auth/ResetPassword";
 import Courses        from "../features/courses/Courses";
 import CourseDetails  from "../features/courses/CourseDetails";
 import PaymentSuccess from "../pages/PaymentSuccess";
@@ -40,6 +43,11 @@ const AppRoutes = () => (
       <Route path="/auth"            element={<AuthPage />} />
       <Route path="/payment-success" element={<PaymentSuccess />} />
     </Route>
+
+    {/* Standalone auth pages — no Header/Footer */}
+    <Route path="/forgot-password" element={<ForgotPassword />} />
+    <Route path="/verify-otp"      element={<VerifyOtp />} />
+    <Route path="/reset-password"  element={<ResetPassword />} />
 
     {/* User dashboard — no Header/Footer, auth required */}
     <Route

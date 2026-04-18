@@ -20,6 +20,7 @@ import adminRoutes from "./routes/admin.routes.js";
 import paymentRoutes from "./routes/payment.routes.js";
 import liveClassRoutes from "./routes/liveClass.routes.js";
 import startCronJobs from "./utils/cron.js";
+import { UPLOADS_DIR } from "./middleware/multer.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -55,7 +56,8 @@ app.use(cookieParser()); // required to read req.cookies.token
 
 // ── 4. Static file serving ────────────────────────────────
 // Absolute path prevents issues when server is started from a different cwd
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+//app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(UPLOADS_DIR));
 
 // ── 5. Rate limiting ──────────────────────────────────────
 // Skipped in development to avoid false 429s during hot-reload / testing.
